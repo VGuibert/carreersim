@@ -1,0 +1,172 @@
+<div class="app-shell">
+  <main id="analyse" class="main-content">
+    <header class="topbar">
+    <a class="brand" href="/" aria-label="Career Sim, accueil">
+      <span>career<span class="brand-light"> sim</span></span>
+    </a>
+    <span class="topbar-note">Analyse ponctuelle · Sans compte</span>
+    </header>
+
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="intro-kicker">VOTRE PROJET PROFESSIONNEL</p>
+        <h1>Votre prochain métier,<br /><em>en quelques étapes.</em></h1>
+        <p class="intro-text">
+          Comparez votre CV au métier visé et identifiez les compétences à développer ainsi que les
+          formations adaptées.
+        </p>
+      </div>
+    </section>
+
+    <section class="form-section" aria-labelledby="form-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="form-title">Lancez votre analyse</h2>
+          <p>Choisissez un métier et ajoutez votre CV au format PDF.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field-group">
+          <label for="career-search">Le métier que vous visez</label>
+          <div class="search-control" [class.has-selection]="selectedCareer()">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              #careerInput
+              id="career-search"
+              type="search"
+              [disabled]="isSearching()"
+              [value]="searchTerm()"
+              (input)="onSearchInput(careerInput.value)"
+              (keydown.enter)="searchCareers()"
+              placeholder="Ex. chargé de communication"
+              autocomplete="off"
+            />
+            @if (!selectedCareer()) {
+              <button
+                type="button"
+                class="search-button"
+                [disabled]="!searchTerm().trim() || isSearching()"
+                (click)="searchCareers()"
+              >
+                @if (isSearching()) {
+                  Recherche…
+                } @else {
+                  Rechercher
+                }
+              </button>
+            } @else {
+              <span class="selected-check" aria-label="Métier sélectionné">✓</span>
+            }
+          </div>
+          <p class="field-hint">Les métiers sont recherchés dans le référentiel France Travail.</p>
+          @if (careers().length) {
+            <div class="career-results" role="listbox" aria-label="Métiers trouvés">
+              @for (career of careers(); track career.codeRome) {
+                <button
+                  type="button"
+                  class="career-option"
+                  (click)="chooseCareer(career)"
+                  role="option"
+                  [attr.aria-selected]="false"
+                >
+                  <span class="career-option-icon" aria-hidden="true">↗</span>
+                  <span class="career-option-copy">
+                    <strong>{{ career.intitule }}</strong>
+                    <small>
+                      {{ career.codeRome }}@if (career.description) { · {{ career.description }} }
+                    </small>
+                  </span>
+                  <span class="career-option-arrow" aria-hidden="true">→</span>
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="field-group">
+          <label for="resume-upload">Votre CV</label>
+          <div
+            class="upload-zone"
+            [class.dragging]="isDragging()"
+            [class.file-selected]="selectedFile()"
+            (dragover)="$event.preventDefault(); isDragging.set(true)"
+            (dragleave)="isDragging.set(false)"
+            (drop)="onDrop($event)"
+          >
+            <input
+              #fileInput
+              id="resume-upload"
+              class="visually-hidden"
+              type="file"
+              accept=".pdf,application/pdf"
+              (change)="onFileSelected($event)"
+            />
+            @if (selectedFile(); as file) {
+              <div class="file-card">
+                <div class="pdf-icon">PDF</div>
+                <div class="file-info">
+                  <strong>{{ file.name }}</strong>
+                  <span>{{ formatFileSize(file.size) }} · Prêt à être analysé</span>
+                </div>
+                <button
+                  class="remove-file"
+                  type="button"
+                  aria-label="Retirer le CV"
+                  (click)="selectedFile.set(null); analysis.set(null)"
+                >
+                  ×
+                </button>
+              </div>
+            } @else {
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v4h14v-4" />
+                </svg>
+              </span>
+              <div class="upload-copy">
+                <strong>Déposez votre CV ici</strong>
+                <span>ou <button type="button" (click)="fileInput.click()">parcourir vos fichiers</button></span>
+              </div>
+              <span class="file-format">PDF · 10 Mo max.</span>
+            }
+          </div>
+          <p class="field-hint">PDF uniquement · 10 Mo maximum.</p>
+        </div>
+      </div>
+
+      @if (errorMessage()) {
+        <p class="error-message" role="alert">
+          <span aria-hidden="true">!</span> {{ errorMessage() }}
+        </p>
+      }
+
+      <div class="form-footer">
+        <div class="privacy-note">Votre CV est utilisé pour cette analyse uniquement.</div>
+        <button
+          class="analyze-button"
+          type="button"
+          [disabled]="!selectedCareer() || !selectedFile() || isAnalyzing()"
+          (click)="analyze()"
+        >
+          @if (isAnalyzing()) {
+            <span class="button-spinner" aria-hidden="true"></span>
+            Votre bilan se prépare…
+          } @else {
+            Analyser mon profil <span aria-hidden="true">↗</span>
+          }
+        </button>
+      </div>
+    </section>
+
+    @if (analysis(); as result) {
+      @if (selectedCareer(); as career) {
+        <app-career-analysis-results [analysis]="result" [career]="career" />
+      }
+    }
+
+    <footer class="page-footer">
+      <span>Les résultats sont indicatifs et ne remplacent pas un accompagnement professionnel.</span>
+    </footer>
+  </main>
+</div>

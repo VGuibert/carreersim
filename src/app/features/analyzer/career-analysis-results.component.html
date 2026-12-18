@@ -1,0 +1,91 @@
+<section class="results" aria-labelledby="results-title">
+  <div class="results-heading">
+    <div>
+      <p class="eyebrow">RÉSULTAT DE VOTRE ANALYSE</p>
+      <h2 id="results-title">Vos compétences pour ce métier</h2>
+      <p class="target">{{ career().intitule }} <span>· {{ career().codeRome }}</span></p>
+    </div>
+  </div>
+
+  <section class="competencies provided" aria-labelledby="provided-title">
+    <div class="section-title">
+      <span class="status-icon" aria-hidden="true">✓</span>
+      <div>
+        <h3 id="provided-title">Compétences repérées dans votre CV</h3>
+        <p>Les compétences extraites de votre parcours.</p>
+      </div>
+      <span class="count">{{ analysis().competences_fournies.length }}</span>
+    </div>
+
+    @if (analysis().competences_fournies.length) {
+      <ul class="provided-list">
+        @for (competency of analysis().competences_fournies; track competency) {
+          <li>{{ competency }}</li>
+        }
+      </ul>
+    } @else {
+      <p class="empty-state">Aucune compétence n’a été fournie pour le CV.</p>
+    }
+  </section>
+
+  <section class="competencies common" aria-labelledby="common-title">
+    <div class="section-title">
+      <span class="status-icon" aria-hidden="true">✓</span>
+      <div>
+        <h3 id="common-title">Compétences communes</h3>
+        <p>Les compétences de votre CV qui correspondent au métier.</p>
+      </div>
+      <span class="count">
+        {{ countCommonCompetencies() }}
+      </span>
+    </div>
+
+    @if (analysis().competences_communes.length) {
+      <div class="category-list">
+        @for (category of analysis().competences_communes; track category.categorie) {
+          <article class="category">
+            <h4>{{ category.categorie }}</h4>
+            @if (category.note) {
+              <p class="category-note">{{ category.note }}</p>
+            }
+            @if (category.competences_identifiees.length) {
+              <ul>
+                @for (competency of category.competences_identifiees; track competency) {
+                  <li>{{ competency }}</li>
+                }
+              </ul>
+            }
+          </article>
+        }
+      </div>
+    } @else {
+      <p class="empty-state">Aucune compétence commune n’a été identifiée.</p>
+    }
+  </section>
+
+  <section class="competencies missing" aria-labelledby="missing-title">
+    <div class="section-title">
+      <span class="status-icon" aria-hidden="true">+</span>
+      <div>
+        <h3 id="missing-title">Compétences à acquérir</h3>
+        <p>Les compétences à développer pour vous rapprocher de ce métier.</p>
+      </div>
+      <span class="count">{{ analysis().competences_manquantes.length }}</span>
+    </div>
+
+    @if (analysis().competences_manquantes.length) {
+      <ul class="missing-list">
+        @for (competency of analysis().competences_manquantes; track competency) {
+          <li>{{ competency }}</li>
+        }
+      </ul>
+    } @else {
+      <p class="empty-state">Aucune compétence manquante n’a été signalée.</p>
+    }
+  </section>
+
+  <p class="disclaimer">
+    Ce bilan est une aide à l’orientation. Les compétences sont à confirmer auprès des organismes
+    concernés.
+  </p>
+</section>

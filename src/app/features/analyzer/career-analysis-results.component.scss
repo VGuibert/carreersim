@@ -1,0 +1,189 @@
+@mixin career-analysis-results-styles {
+  .results {
+    margin-bottom: 28px;
+    padding: 26px;
+    border: 1px solid #e1e9ef;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .results-heading {
+    margin-bottom: 23px;
+  }
+
+  .eyebrow {
+    margin: 0 0 7px;
+    color: #4b7fa5;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.07em;
+  }
+
+  h2,
+  h3,
+  h4,
+  p {
+    margin-top: 0;
+  }
+
+  h2 {
+    margin-bottom: 5px;
+    color: #293b4a;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 25px;
+    font-weight: 400;
+  }
+
+  .target {
+    margin-bottom: 0;
+    color: #687783;
+    font-size: 12px;
+  }
+
+  .target span {
+    color: #82909b;
+  }
+
+  .competencies {
+    padding: 18px;
+    border: 1px solid #e4ebf0;
+    border-radius: 8px;
+  }
+
+  .competencies + .competencies {
+    margin-top: 16px;
+  }
+
+  .competencies.missing {
+    border-color: #dce8f0;
+    background: #f7fafc;
+  }
+
+  .competencies.provided {
+    background: #fbfcfd;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .status-icon {
+    display: grid;
+    width: 29px;
+    height: 29px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 6px;
+    background: #eaf3f9;
+    color: #356b94;
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  .section-title h3 {
+    margin-bottom: 3px;
+    color: #354756;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .section-title p {
+    margin-bottom: 0;
+    color: #687783;
+    font-size: 11px;
+  }
+
+  .count {
+    margin-left: auto;
+    color: #687783;
+    font-size: 11px;
+  }
+
+  .category-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .category {
+    padding: 13px;
+    border-radius: 6px;
+    background: #f5f8fa;
+  }
+
+  .category h4 {
+    margin-bottom: 10px;
+    color: #435564;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .category-note {
+    margin: 0;
+    color: #687783;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 6px 9px;
+    border: 1px solid #e2eaf0;
+    border-radius: 5px;
+    background: #fff;
+    color: #435564;
+    font-size: 11px;
+  }
+
+  .missing-list li {
+    border-color: #dce8f0;
+    background: #fff;
+  }
+
+  .provided-list li {
+    background: #f5f8fa;
+  }
+
+  .empty-state {
+    margin: 0;
+    color: #687783;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .disclaimer {
+    margin: 16px 0 0;
+    color: #687783;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 640px) {
+    .results {
+      padding: 20px 16px;
+    }
+
+    .competencies {
+      padding: 14px;
+    }
+
+    .category-list {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+app-career-analysis-results {
+  @include career-analysis-results-styles;
+}
